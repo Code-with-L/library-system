@@ -96,9 +96,9 @@ campus-library/
 │   └── *.php               Public, auth and error pages
 ├── storage/logs/           Runtime logs (protected)
 ├── .dev/                   Local Docker stack and test scripts (not deployed)
-├── PHASE1_PLAN.md          Approved architecture and requirements
-├── README.md
-└── TESTING.md
+├── docs/                   Deployment, database, configuration and testing guides
+├── PRODUCTION_DEPLOYMENT_GUIDE.md
+└── README.md
 ```
 
 `config/`, `includes/`, `database/` and `storage/` are deliberately outside
@@ -304,4 +304,4 @@ Phase 3 can build on this foundation with catalogue management, borrow request
 review, issuing and returns, fine calculation and reporting. Do not begin Phase 3
 without approval.
 
-See `TESTING.md` for the verification record and exact commands.
+See `docs/TESTING.md` for the verification record and exact commands.
