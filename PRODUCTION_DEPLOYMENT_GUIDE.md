@@ -6,7 +6,8 @@ Prepared after the final local verification. **The live site has not been touche
 
 | File | Size | SHA-256 |
 |---|---|---|
-| **`update-patch-v5-to-v57.zip`** (easiest update if v5 is already live) | 42,202 bytes | `78BA3B136D3E7A2F327AF3835A72180B073224C9A5F4F873CF1394C092707FC3` |
+| **`campus-library-infinityfree-v58.zip`** (current — fixes cover HTTP 500) | 280,030 bytes | `D9BD1ECE0F487E80541B5B5C2240C564332183529E1EF82DED342E6EBCC29B56` |
+| `update-patch-v5-to-v57.zip` | 42,202 bytes | `78BA3B136D3E7A2F327AF3835A72180B073224C9A5F4F873CF1394C092707FC3` |
 | **`campus-library-infinityfree-v57.zip`** (full current app) | 280,261 bytes | `E79F28BE298E24FFE6FDEEB4E044876466FE8579BF06EB1A19644A49E97C1BDF` |
 | `campus-library-infinityfree-v56.zip` | 280,197 bytes | `972E01BEFA7249C4250047D2883CA7D1F7C43D0062F91C0D10745A730CA7A6BD` |
 | `campus-library-infinityfree-v55.zip` | 280,024 bytes | `79525678BF185B1ED4348DBF958C5EE7D40BC600781B57BC552681A95C8FA132` |
@@ -33,6 +34,8 @@ The current app ZIP contains **115 entries** (81 PHP files), no `htdocs/` prefix
 **v56 changes:** full-name fields auto-capitalise each word as you type; email fields auto-lowercase. The long registration-number format/diploma note is gone (only the short `e.g.` placeholder remains). Availability now shows just the number (e.g. `Available: 1`), and the **View book** button stays reachable at every screen width (cards up to 860px, sticky action column above that).
 
 **v57 change:** when a title has no copies available, the catalogue and detail page now show the word **Zero** instead of `0`.
+
+**v58 change:** `uploads/covers/.htaccess` is now reduced to deny rules only. Any `Header`, `Options`, `AddType` or `php_flag` directive was removed because InfinityFree rejects them with HTTP 500. This is the fix for cover images still failing after v57.
 
 **Existing legacy registration numbers** (e.g. `STU-2026-001`) still display and work, but an admin must update them to the MMUST format before they can save that user again.
 
@@ -77,7 +80,7 @@ The current app ZIP contains **115 entries** (81 PHP files), no `htdocs/` prefix
 1. In File Manager, open `htdocs/uploads/covers/`.
 2. Upload `BOOK_COVERS.zip` there and extract it in place.
 3. Verify a few images appear, e.g. `htdocs/uploads/covers/9780262046305.jpg`.
-4. **Replace** the existing `.htaccess` in that folder with the one from the v52 package (`uploads/covers/.htaccess`). The old one contains a `Header set` directive and `php_flag` blocks that InfinityFree rejects, which is what causes every cover image to return **HTTP 500**. Overwrite it when extracting the package; if you upload covers separately, copy this file explicitly. It still blocks scripts and directory listings safely (using `mod_headers` only when available).
+4. **Replace** the existing `.htaccess` in that folder with the one from the v58 package (`uploads/covers/.htaccess`). The old one contained `Header set`, `Options`, `AddType` and `php_flag` directives that InfinityFree rejects, causing every cover image to return **HTTP 500**. The new file contains only deny rules: it blocks all non-image files and script types. File managers often skip hidden files on extract — if covers still return 500, open `htdocs/uploads/covers/.htaccess` in File Manager's text editor, select all, paste the contents of the packaged file, and save.
 
 ## 6. Update the live config
 

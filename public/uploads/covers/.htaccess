@@ -1,14 +1,8 @@
-# Image-only allowlist for cover uploads.
-#
-# The default is to serve nothing. The first FilesMatch below denies every file
-# whose name does NOT end with an allowed image extension (`.jpg`, `.jpeg`,
-# `.png`, `.webp`). This is intentionally not a blacklist: SVG/XML/HTML/PHP and
-# all other extensions are absent from the allowed set and are denied by the
-# negative lookahead. The second block is defence in depth.
+# Cover uploads: serve image files only.
+# Deny everything whose name is not an allowed image, then deny active content
+# as defence in depth. Only deny rules are used - no Header, Options or AddType
+# directives, which some shared hosts (including InfinityFree) reject with 500.
 
-Options -Indexes -ExecCGI
-
-# Serve only allowed image extensions.
 <FilesMatch "(?i)^(?!.*\.(jpe?g|png|webp)$).*$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -19,7 +13,6 @@ Options -Indexes -ExecCGI
     </IfModule>
 </FilesMatch>
 
-# Defence in depth: deny active/script content and other non-image types.
 <FilesMatch "(?i)\.(php|phtml|phar|pl|py|cgi|sh|bash|asp|aspx|jsp|svg|svgz|html|htm|xhtml|xml|exe|dll|so)$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -29,14 +22,3 @@ Options -Indexes -ExecCGI
         Deny from all
     </IfModule>
 </FilesMatch>
-
-# Legitimate image serving metadata.
-AddType image/jpeg .jpg .jpeg
-AddType image/png .png
-AddType image/webp .webp
-
-<IfModule mod_headers.c>
-    <FilesMatch "(?i)\.(jpe?g|png|webp)$">
-        Header set X-Content-Type-Options nosniff
-    </FilesMatch>
-</IfModule>
