@@ -97,6 +97,9 @@ campus-library/
 ├── storage/logs/           Runtime logs (protected)
 ├── .dev/                   Local Docker stack and test scripts (not deployed)
 ├── docs/                   Deployment, database, configuration and testing guides
+├── releases/               Deployment ZIP packages, including the current release
+├── data/                   Catalogue SQL/CSV imports and database export
+├── SCREENSHOTS/            UI preview screenshots
 ├── PRODUCTION_DEPLOYMENT_GUIDE.md
 └── README.md
 ```
