@@ -99,7 +99,7 @@ To enable features later, in this order:
 
 ## 7. Post-upload verification
 
-- `/index.php`, `/login.php`, `/register.php` and `/assets/css/style.css?v=8` load with the new design.
+- `/index.php`, `/login.php`, `/register.php` and `/assets/css/style.css?v=9` load with the new design.
 - There is no loading overlay at all — the page appears immediately.
 - The favicon is dark green on a light Chrome theme and light cream on a dark Chrome theme.
 - Catalogue shows large covers (92×124 px) and compact pagination; cover images load instead of showing a 500 error.
