@@ -6,7 +6,8 @@ Prepared after the final local verification. **The live site has not been touche
 
 | File | Size | SHA-256 |
 |---|---|---|
-| **`campus-library-infinityfree-v57.zip`** (current) | 280,261 bytes | `E79F28BE298E24FFE6FDEEB4E044876466FE8579BF06EB1A19644A49E97C1BDF` |
+| **`update-patch-v5-to-v57.zip`** (easiest update if v5 is already live) | 42,202 bytes | `78BA3B136D3E7A2F327AF3835A72180B073224C9A5F4F873CF1394C092707FC3` |
+| **`campus-library-infinityfree-v57.zip`** (full current app) | 280,261 bytes | `E79F28BE298E24FFE6FDEEB4E044876466FE8579BF06EB1A19644A49E97C1BDF` |
 | `campus-library-infinityfree-v56.zip` | 280,197 bytes | `972E01BEFA7249C4250047D2883CA7D1F7C43D0062F91C0D10745A730CA7A6BD` |
 | `campus-library-infinityfree-v55.zip` | 280,024 bytes | `79525678BF185B1ED4348DBF958C5EE7D40BC600781B57BC552681A95C8FA132` |
 | `campus-library-infinityfree-v54.zip` | 279,883 bytes | `9E5D93F3286502EFAC0F71D31D5C28E3B1BE47495F2610EC2B226D618DDD34E2` |
