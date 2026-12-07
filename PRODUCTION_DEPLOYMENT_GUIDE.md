@@ -4,21 +4,23 @@ Prepared after the final local verification. **The live site has not been touche
 
 ## 1. Files to use
 
+App releases are in `releases/`; database and catalogue data files are in `data/`. The filenames in the table below are relative to those folders. The current app package is `releases/campus-library-infinityfree-v58.zip`.
+
 | File | Size | SHA-256 |
 |---|---|---|
-| **`campus-library-infinityfree-v58.zip`** (current — fixes cover HTTP 500) | 280,030 bytes | `D9BD1ECE0F487E80541B5B5C2240C564332183529E1EF82DED342E6EBCC29B56` |
-| `update-patch-v5-to-v57.zip` | 42,202 bytes | `78BA3B136D3E7A2F327AF3835A72180B073224C9A5F4F873CF1394C092707FC3` |
-| **`campus-library-infinityfree-v57.zip`** (full current app) | 280,261 bytes | `E79F28BE298E24FFE6FDEEB4E044876466FE8579BF06EB1A19644A49E97C1BDF` |
-| `campus-library-infinityfree-v56.zip` | 280,197 bytes | `972E01BEFA7249C4250047D2883CA7D1F7C43D0062F91C0D10745A730CA7A6BD` |
-| `campus-library-infinityfree-v55.zip` | 280,024 bytes | `79525678BF185B1ED4348DBF958C5EE7D40BC600781B57BC552681A95C8FA132` |
-| `campus-library-infinityfree-v54.zip` | 279,883 bytes | `9E5D93F3286502EFAC0F71D31D5C28E3B1BE47495F2610EC2B226D618DDD34E2` |
-| `campus-library-infinityfree-v53.zip` | 279,879 bytes | `3D31E2DB0A571D817CE63F822A1028F0E2D76E1D542C86D9C749B3D5F51C4A1C` |
-| `campus-library-infinityfree-v52.zip` | 278,084 bytes | `AE3904AF9E6389E212BEF2D7858F62EF2608EFC44146FDE64015875F017CEE01` |
-| `campus-library-infinityfree-v51.zip` | 278,501 bytes | `8B823F947A2591A1168FCD0B3FF5A411F6DB27BA672F297919382B4AE761EE78` |
-| `campus-library-infinityfree-v5.zip` | 278,553 bytes | `20F21800DA6EAB3F9DD56F8177A5F120CAEFA26B2294A898367F6D1EEB8BAAAA` |
-| `BOOK_COVERS.zip` | 9,072,249 bytes | `0BBE9497EB75E906BE74BCA03D05B441A40DD91058EBD7BC4E4F7EC309B1AD90` |
-| `REAL_BOOKS_IMPORT.sql` | 395,363 bytes | generated from the 703-book CSV |
-| `REAL_BOOK_COVERS.sql` | ~76 KB | cover-image assignments for all 703 books |
+| **`releases/campus-library-infinityfree-v58.zip`** (current — fixes cover HTTP 500) | 280,030 bytes | `D9BD1ECE0F487E80541B5B5C2240C564332183529E1EF82DED342E6EBCC29B56` |
+| `releases/update-patch-v5-to-v57.zip` | 42,202 bytes | `78BA3B136D3E7A2F327AF3835A72180B073224C9A5F4F873CF1394C092707FC3` |
+| **`releases/campus-library-infinityfree-v57.zip`** (full current app) | 280,261 bytes | `E79F28BE298E24FFE6FDEEB4E044876466FE8579BF06EB1A19644A49E97C1BDF` |
+| `releases/campus-library-infinityfree-v56.zip` | 280,197 bytes | `972E01BEFA7249C4250047D2883CA7D1F7C43D0062F91C0D10745A730CA7A6BD` |
+| `releases/campus-library-infinityfree-v55.zip` | 280,024 bytes | `79525678BF185B1ED4348DBF958C5EE7D40BC600781B57BC552681A95C8FA132` |
+| `releases/campus-library-infinityfree-v54.zip` | 279,883 bytes | `9E5D93F3286502EFAC0F71D31D5C28E3B1BE47495F2610EC2B226D618DDD34E2` |
+| `releases/campus-library-infinityfree-v53.zip` | 279,879 bytes | `3D31E2DB0A571D817CE63F822A1028F0E2D76E1D542C86D9C749B3D5F51C4A1C` |
+| `releases/campus-library-infinityfree-v52.zip` | 278,084 bytes | `AE3904AF9E6389E212BEF2D7858F62EF2608EFC44146FDE64015875F017CEE01` |
+| `releases/campus-library-infinityfree-v51.zip` | 278,501 bytes | `8B823F947A2591A1168FCD0B3FF5A411F6DB27BA672F297919382B4AE761EE78` |
+| `releases/campus-library-infinityfree-v5.zip` | 278,553 bytes | `20F21800DA6EAB3F9DD56F8177A5F120CAEFA26B2294A898367F6D1EEB8BAAAA` |
+| `releases/BOOK_COVERS.zip` | 9,072,249 bytes | `0BBE9497EB75E906BE74BCA03D05B441A40DD91058EBD7BC4E4F7EC309B1AD90` |
+| `data/REAL_BOOKS_IMPORT.sql` | 395,363 bytes | generated from the 703-book CSV |
+| `data/REAL_BOOK_COVERS.sql` | ~76 KB | cover-image assignments for all 703 books |
 | `config/config.local.example.php` | — | template for the live config |
 
 The current app ZIP contains **115 entries** (81 PHP files), no `htdocs/` prefix, no cover images, no secrets, and migrations 0001–0006 under `_private/database/migrations/`.
@@ -55,13 +57,13 @@ The current app ZIP contains **115 entries** (81 PHP files), no `htdocs/` prefix
    - `0006_mfa.sql`
    (0001–0003 are already applied on the live host. If unsure, check the `schema_migrations` table first.)
 4. Import the catalogue:
-   - SQL tab → **Choose File** → `REAL_BOOKS_IMPORT.sql` → **Go**. It is idempotent (re-running adds nothing).
-   - Then import `REAL_BOOK_COVERS.sql` the same way.
+   - SQL tab → **Choose File** → `data/REAL_BOOKS_IMPORT.sql` → **Go**. It is idempotent (re-running adds nothing).
+   - Then import `data/REAL_BOOK_COVERS.sql` the same way.
 
 ## 4. Upload the application
 
 1. InfinityFree File Manager → open the existing **`htdocs/`** document root.
-2. Upload `campus-library-infinityfree-v57.zip` there.
+2. Upload `releases/campus-library-infinityfree-v57.zip` there.
 3. **Extract it directly inside `htdocs/`** — not in the account root. This is the requirement that fixes the old "extract path must be within an htdocs folder" error.
 4. Overwrite existing files when prompted. Keep hidden `.htaccess` files — make sure File Manager shows hidden files.
 5. Confirm the resulting layout:
@@ -78,7 +80,7 @@ The current app ZIP contains **115 entries** (81 PHP files), no `htdocs/` prefix
 ## 5. Upload the book covers
 
 1. In File Manager, open `htdocs/uploads/covers/`.
-2. Upload `BOOK_COVERS.zip` there and extract it in place.
+2. Upload `releases/BOOK_COVERS.zip` there and extract it in place.
 3. Verify a few images appear, e.g. `htdocs/uploads/covers/9780262046305.jpg`.
 4. **Replace** the existing `.htaccess` in that folder with the one from the v58 package (`uploads/covers/.htaccess`). The old one contained `Header set`, `Options`, `AddType` and `php_flag` directives that InfinityFree rejects, causing every cover image to return **HTTP 500**. The new file contains only deny rules: it blocks all non-image files and script types. File managers often skip hidden files on extract — if covers still return 500, open `htdocs/uploads/covers/.htaccess` in File Manager's text editor, select all, paste the contents of the packaged file, and save.
 
